@@ -1094,8 +1094,8 @@
                                                }
                             },
                  "steam":  {
-                               "client_id":  "",
-                               "server_id":  "",
+                               "client_id":  0,
+                               "server_id":  0,
                                "force_platform_type":  "",
                                "requires_steam_auth":  false,
                                "branch":  "",
