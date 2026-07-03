@@ -12,7 +12,7 @@ blueprints/path-of-titans-gsa-captain-gecko.json
 
 ## Required Values
 
-Set the server map through the blueprint config-template `map` parameter. The dropdown includes the official Path of Titans maps: `Gondwa / Island`, `Panjura`, and `Riparia`. For modded/custom maps, edit `ServerMap=` directly in `Game.ini` unless your GSA version allows custom dropdown values.
+Set the server map through the blueprint config-template `map` parameter. The dropdown includes the official Path of Titans maps: `Gondwa / Island`, `Panjura`, and `Riparia`. For modded/custom maps, edit `ServerMap=` directly in `Game.ini`.
 
 | Parameter | Recommended value | Notes |
 | --- | --- | --- |
