@@ -1,4 +1,4 @@
-﻿# GameServerApp Import Guide
+# GameServerApp Import Guide
 
 For normal hosting, download the Twisted Path of Titans blueprint from the GameServerApp Marketplace in GSA. The Marketplace copy is the intended install path for production servers.
 
