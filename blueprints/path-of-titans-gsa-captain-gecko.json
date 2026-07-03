@@ -134,10 +134,11 @@
                                                               },
                                                    "map":  {
                                                                "name":  "Map",
-                                                               "info":  "Path of Titans internal map name. Use Island for Gondwa, Panjura for Panjura, Riparia for Riparia, or the exact modded map name. Do not enter a display label such as Island / Island.",
+                                                               "info":  "Path of Titans internal map name. Choose Island for Gondwa, Panjura for Panjura, or Riparia for Riparia. The value written to Game.ini must be Island, Panjura, or Riparia; do not use display labels such as Island / Island. For a custom or modded map, edit Game.ini directly and replace ServerMap={config_parameter id=\"map\"} with the exact custom ServerMap value.",
                                                                "section":  "Game",
                                                                "type":  "text",
-                                                               "content":  "Island"
+                                                               "content":  "Island",
+                                                               "dropdown":  "{\"Island\":\"Island\",\"Panjura\":\"Panjura\",\"Riparia\":\"Riparia\"}"
                                                            },
                                                    "additional_launch_params":  {
                                                                                     "name":  "Additional Launch Arguments",

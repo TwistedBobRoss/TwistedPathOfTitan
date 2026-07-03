@@ -12,7 +12,7 @@ blueprints/path-of-titans-gsa-captain-gecko.json
 
 ## Required Values
 
-Set the server map through the blueprint config-template `map` text parameter. Use the exact internal value: `Island` for Gondwa, `Panjura`, `Riparia`, or an exact modded map name. Do not use display labels such as `Island / Island`.
+Set the server map through the blueprint config-template `map` parameter. Use the exact internal value: `Island` for Gondwa, `Panjura`, `Riparia`, or an exact modded map name. The generated `ServerMap=` value must not include display labels such as `Island / Island`. For a custom map, edit `Game.ini` directly and replace `ServerMap={config_parameter id="map"}` with the exact custom `ServerMap` value.
 
 | Parameter | Recommended value | Notes |
 | --- | --- | --- |

@@ -4,7 +4,7 @@ GameServerApp blueprint files for hosting Path of Titans community servers with 
 
 This project stays based on `captaingecko/pot-server:windows`. It does not build or publish a replacement Docker image. The blueprint focuses on editable Path of Titans config templates, GSA-visible native game logs, and GSA RCON command/control wiring.
 
-This blueprint uses the `custom` game type to avoid GSA+Steam validation fields that do not apply to Path of Titans/Captain Gecko installs. Map selection is exposed through the config-template `map` text parameter so the exact internal map name is written to `Game.ini`.
+This blueprint uses the `custom` game type to avoid GSA+Steam validation fields that do not apply to Path of Titans/Captain Gecko installs. Map selection is exposed through the config-template `map` parameter with dropdown options while injecting the exact internal map name into `Game.ini`.
 
 This is a community blueprint and is not an official Alderon Games or Captain Gecko project.
 
@@ -51,7 +51,7 @@ blueprints/path-of-titans-gsa-captain-gecko.json
 Set the required GSA config values:
 
 - `auth_token`: Alderon/Path of Titans auth token. Alderon guide: https://hosting.pathoftitans.wiki/setup/auth-token
-- `map`: enter `Island` for Gondwa, `Panjura`, `Riparia`, or an exact modded map name. Do not use display labels such as `Island / Island`.
+- `map`: choose or enter `Island` for Gondwa, `Panjura`, `Riparia`, or an exact modded map name. The generated `ServerMap=` value must not include labels such as `Island / Island`. For a custom map, edit `Game.ini` directly and replace `ServerMap={config_parameter id="map"}` with the exact custom `ServerMap` value.
 - `database`: usually `Remote`.
 
 No Docker build or `runbuild` is needed for blueprint-only changes. Import or activate the new blueprint version in GSA, re-save or reapply the config template, then restart the server so GSA regenerates `Game.ini`.
@@ -221,7 +221,7 @@ Common beginner-safe settings:
 | Setting ID | GSA Label | Default | Notes |
 | --- | --- | --- | --- |
 | `auth_token` | `Alderon Auth Token` | blank | Required before first boot. Create or copy one using Alderon's auth-token guide: https://hosting.pathoftitans.wiki/setup/auth-token |
-| `map` | `Map` | `Island` | Text field. Use `Island` for Gondwa, `Panjura`, `Riparia`, or an exact modded map name. Do not use display labels such as `Island / Island`. |
+| `map` | `Map` | `Island` | Dropdown/value field. Use `Island` for Gondwa, `Panjura`, `Riparia`, or an exact modded map name. The generated `ServerMap=` value must not include labels such as `Island / Island`. For a custom map, edit `Game.ini` directly and replace `ServerMap={config_parameter id="map"}` with the exact custom `ServerMap` value. |
 | `server_password` | `Server Password` | blank | Blank means public. |
 | `reserved_slots` | `Reserved/Admin Slots` | `0` | Pair with roles in `Commands.ini` for reserved slots. |
 | `enforce_whitelist` | `Enforce Whitelist` | `0` | Requires entries in `whitelist.txt`. |
