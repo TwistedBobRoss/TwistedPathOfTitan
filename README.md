@@ -48,7 +48,7 @@ blueprints/path-of-titans-gsa-captain-gecko.json
 
 Set the required GSA config values:
 
-- `auth_token`: Alderon/Path of Titans auth token.
+- `auth_token`: Alderon/Path of Titans auth token. Alderon guide: https://hosting.pathoftitans.wiki/setup/auth-token
 - GSA server `Map`: choose `Island` for Gondwa, `Panjura`, `Riparia`, or enter an exact modded map name with GSA's custom map option.
 - `database`: usually `Remote`.
 
@@ -205,7 +205,7 @@ Common beginner-safe settings:
 
 | Setting ID | GSA Label | Default | Notes |
 | --- | --- | --- | --- |
-| `auth_token` | `Alderon Auth Token` | blank | Required before first boot. |
+| `auth_token` | `Alderon Auth Token` | blank | Required before first boot. Create or copy one using Alderon's auth-token guide: https://hosting.pathoftitans.wiki/setup/auth-token |
 | `server_password` | `Server Password` | blank | Blank means public. |
 | `reserved_slots` | `Reserved/Admin Slots` | `0` | Pair with roles in `Commands.ini` for reserved slots. |
 | `enforce_whitelist` | `Enforce Whitelist` | `0` | Requires entries in `whitelist.txt`. |

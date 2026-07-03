@@ -14,7 +14,7 @@ Set the server map through GSA's built-in server `Map` field, not a config-templ
 
 | Parameter | Recommended value | Notes |
 | --- | --- | --- |
-| `auth_token` | Your Alderon token | Required by the Captain Gecko image for Path of Titans install/update. |
+| `auth_token` | Your Alderon token | Required by the Captain Gecko image for Path of Titans install/update. Alderon guide: https://hosting.pathoftitans.wiki/setup/auth-token |
 | `database` | `Remote` | Use the value expected by your Path of Titans setup. |
 | `branch` | `production` | Change only when intentionally testing another branch. |
 

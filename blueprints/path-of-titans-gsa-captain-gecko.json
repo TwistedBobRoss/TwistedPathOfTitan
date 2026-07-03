@@ -114,7 +114,7 @@
                                 "parameters":  {
                                                    "auth_token":  {
                                                                       "name":  "Alderon Auth Token",
-                                                                      "info":  "Required. Alderon Games auth token used by AlderonGamesCmd to install and update Path of Titans server files.",
+                                                                      "info":  "Required. Alderon Games auth token used by AlderonGamesCmd to install and update Path of Titans server files. Create or copy one from Alderon\u0027s guide: https://hosting.pathoftitans.wiki/setup/auth-token",
                                                                       "section":  "Server Setup",
                                                                       "type":  "text",
                                                                       "content":  ""
