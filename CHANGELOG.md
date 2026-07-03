@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Marked the blueprint game type as gsa-steam so GSA can expose native game settings such as Map while keeping Captain Gecko Docker startup intact.
 - Added Alderon auth-token documentation links to the blueprint parameter description and setup docs.
 - Moved query/RCON port injection out of Captain Gecko `EXTRA_ARGS` and into the generated `[SourceQuery]` / `[SourceRCON]` `Game.ini` sections to prevent unresolved `{gameserver...}` placeholders in startup logs.
 - Activated the two `ServerAdmins=` template lines so the admin AGID fields actually grant permanent admin status after `Game.ini` is regenerated and the server restarts.

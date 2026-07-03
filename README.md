@@ -4,6 +4,8 @@ GameServerApp blueprint files for hosting Path of Titans community servers with 
 
 This project stays based on `captaingecko/pot-server:windows`. It does not build or publish a replacement Docker image. The blueprint focuses on editable Path of Titans config templates, GSA-visible native game logs, and GSA RCON command/control wiring.
 
+The blueprint is marked as `gsa-steam` so GameServerApp can expose native game-level fields such as Map, while the container startup remains Captain Gecko-driven through Docker environment variables.
+
 This is a community blueprint and is not an official Alderon Games or Captain Gecko project.
 
 Credit to Captain Gecko for the Windows Path of Titans Docker image this blueprint is built around.

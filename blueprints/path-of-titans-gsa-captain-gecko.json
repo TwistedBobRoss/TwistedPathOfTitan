@@ -1,6 +1,5 @@
 {
     "_version":  3,
-    "type":  "custom",
     "docker":  {
                    "ports":  {
                                  "query":  {
@@ -71,7 +70,7 @@
                                                    "recovery_mode":  true
                                                }
                             },
-                 "type":  "custom",
+                 "type":  "gsa-steam",
                  "config":  {
                                 "files":  {
                                               "Game.ini":  {
@@ -1093,6 +1092,17 @@
                                                                                   "content":  ""
                                                                               }
                                                }
-                            }
+                            },
+                 "steam":  {
+                               "client_id":  "",
+                               "server_id":  "",
+                               "force_platform_type":  "",
+                               "requires_steam_auth":  false,
+                               "branch":  "",
+                               "launch_parameters":  "",
+                               "executable":  "",
+                               "executable_output_log":  "",
+                               "user":  "containeruser"
+                           }
              }
 }
