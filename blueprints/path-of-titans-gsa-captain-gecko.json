@@ -1100,7 +1100,7 @@
                                "requires_steam_auth":  false,
                                "branch":  "",
                                "launch_parameters":  "",
-                               "executable":  "",
+                               "executable":  "C:\\Users\\ContainerUser\\serverfiles\\CHANGE_ME.exe",
                                "executable_output_log":  "",
                                "user":  "containeruser"
                            }
