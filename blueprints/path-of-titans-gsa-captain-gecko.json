@@ -134,10 +134,11 @@
                                                               },
                                                    "map":  {
                                                                "name":  "Map",
-                                                               "info":  "Official Path of Titans map selection for this custom blueprint. Island is Gondwa. Use Panjura for Panjura or Riparia for Riparia. For modded/custom maps, edit ServerMap directly in Game.ini.",
+                                                               "info":  "Official Path of Titans map selection for this custom blueprint. Use Island for Gondwa, Panjura for Panjura, or Riparia for Riparia. For modded/custom maps, edit ServerMap directly in Game.ini.",
                                                                "section":  "Game",
                                                                "type":  "array",
-                                                               "dropdown":  "{\"Island\":\"Gondwa / Island\",\"Panjura\":\"Panjura\",\"Riparia\":\"Riparia\"}"
+                                                               "dropdown":  "{\"Island\":\"Island\",\"Panjura\":\"Panjura\",\"Riparia\":\"Riparia\"}",
+                                                               "content":  "Island"
                                                            },
                                                    "additional_launch_params":  {
                                                                                     "name":  "Additional Launch Arguments",

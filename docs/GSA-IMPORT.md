@@ -12,13 +12,13 @@ blueprints/path-of-titans-gsa-captain-gecko.json
 
 ## Required Values
 
-Set the server map through the blueprint config-template `map` parameter. The dropdown includes the official Path of Titans maps: `Gondwa / Island`, `Panjura`, and `Riparia`. For modded/custom maps, edit `ServerMap=` directly in `Game.ini`.
+Set the server map through the blueprint config-template `map` parameter. The dropdown includes the exact official Path of Titans map values: `Island`, `Panjura`, and `Riparia`. For modded/custom maps, edit `ServerMap=` directly in `Game.ini`.
 
 | Parameter | Recommended value | Notes |
 | --- | --- | --- |
 | `auth_token` | Your Alderon token | Required by the Captain Gecko image for Path of Titans install/update. Alderon guide: https://hosting.pathoftitans.wiki/setup/auth-token |
 | `database` | `Remote` | Use the value expected by your Path of Titans setup. |
-| `map` | `Island` | Dropdown label is `Gondwa / Island`; other official choices are `Panjura` and `Riparia`. |
+| `map` | `Island` | `Island` is Gondwa. Other official choices are `Panjura` and `Riparia`. |
 | `branch` | `production` | Change only when intentionally testing another branch. |
 
 ## Useful Optional Values

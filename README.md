@@ -51,7 +51,7 @@ blueprints/path-of-titans-gsa-captain-gecko.json
 Set the required GSA config values:
 
 - `auth_token`: Alderon/Path of Titans auth token. Alderon guide: https://hosting.pathoftitans.wiki/setup/auth-token
-- `map`: choose `Gondwa / Island`, `Panjura`, or `Riparia` from the blueprint dropdown. For modded/custom maps, edit `ServerMap=` directly in `Game.ini`.
+- `map`: choose `Island`, `Panjura`, or `Riparia` from the blueprint dropdown. For modded/custom maps, edit `ServerMap=` directly in `Game.ini`.
 - `database`: usually `Remote`.
 
 No Docker build or `runbuild` is needed for blueprint-only changes. Import or activate the new blueprint version in GSA, re-save or reapply the config template, then restart the server so GSA regenerates `Game.ini`.
@@ -221,7 +221,7 @@ Common beginner-safe settings:
 | Setting ID | GSA Label | Default | Notes |
 | --- | --- | --- | --- |
 | `auth_token` | `Alderon Auth Token` | blank | Required before first boot. Create or copy one using Alderon's auth-token guide: https://hosting.pathoftitans.wiki/setup/auth-token |
-| `map` | `Map` | `Island` | Dropdown includes `Gondwa / Island`, `Panjura`, and `Riparia`. For modded/custom maps, edit `ServerMap=` directly in `Game.ini`. |
+| `map` | `Map` | `Island` | Dropdown includes `Island`, `Panjura`, and `Riparia`. For modded/custom maps, edit `ServerMap=` directly in `Game.ini`. |
 | `server_password` | `Server Password` | blank | Blank means public. |
 | `reserved_slots` | `Reserved/Admin Slots` | `0` | Pair with roles in `Commands.ini` for reserved slots. |
 | `enforce_whitelist` | `Enforce Whitelist` | `0` | Requires entries in `whitelist.txt`. |
