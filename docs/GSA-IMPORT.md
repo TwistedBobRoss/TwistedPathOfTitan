@@ -36,6 +36,12 @@ Set the server map through the blueprint config-template `map` parameter. The dr
 
 The blueprint exposes granular `Game.ini` controls as GSA config template parameters. To make the setup friendlier for new hosts, each parameter includes a `section` value such as `Server Setup`, `Growth and Death`, `Remote Access`, or `Chat and Webhooks`. This lets GSA group related settings into organized sections while leaving the underlying parameter IDs stable. Parameter IDs use only letters and underscores for GSA editor compatibility.
 
+## Webhooks
+
+The `Chat and Webhooks` settings section maps to Alderon's documented `[ServerWebhooks]` `Game.ini` keys. To use them, enable `webhooks_enabled`, choose `Discord` or `General` in `webhook_format`, add one or more event URLs, then reapply the config template and restart the server.
+
+Leave unused webhook URL fields blank. Treat Discord webhook URLs as private secrets.
+
 ## MOTD and Rules Formatting
 
 Path of Titans does not support Markdown or HTML in `MOTD.txt` or `Rules.txt`. Alderon's docs describe a small Path of Titans formatting syntax instead:

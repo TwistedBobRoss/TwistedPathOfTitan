@@ -185,6 +185,19 @@ Official references:
 | Messages | `SystemMessageAll <message>` | Send a system message to all players. |
 | Messages | `DirectMessage <user> <message>` | Send a direct message. |
 
+## Webhook Setup
+
+Path of Titans webhooks are configured in `Game.ini` under `[ServerWebhooks]`. The blueprint exposes the documented Alderon event keys in the `Chat and Webhooks` settings section.
+
+To enable webhooks:
+
+1. Set `webhooks_enabled` to on.
+2. Set `webhook_format` to `Discord` for direct Discord channel posts or `General` for structured JSON to your own endpoint.
+3. Paste a webhook URL into one or more event fields, such as `player_chat_webhook`, `player_login_webhook`, or `server_error_webhook`.
+4. Re-save or reapply the config template and restart the server.
+
+Leave unused event URLs blank. Webhook URLs are private secrets, especially Discord webhook URLs.
+
 ## Settings Reference
 
 GameServerApp's public blueprint docs expose config template parameters as ID, name, info, type, and default content. This blueprint also uses GSA `section` values so related Path of Titans settings appear in organized groups while preserving stable parameter IDs for `Game.ini`. Parameter IDs intentionally use only letters and underscores for GSA editor compatibility.

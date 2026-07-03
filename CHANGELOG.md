@@ -13,7 +13,7 @@
 - Restored Marketplace-first install guidance in the README and import guide.
 - Corrected the GameServerApp Source Query monitoring enum from `source_query` to `query`.
 - Added GSA config-template sections so Path of Titans settings appear in organized tabs.
-- Added a Chat & Webhooks section with optional Path of Titans native chat, command, report, login, logout, death, admin-command, server-error, and security-alert webhook settings.
+- Expanded the Chat & Webhooks section to include Alderon's documented Path of Titans webhook event keys and setup guidance.
 
 ## 0.3.1
 
