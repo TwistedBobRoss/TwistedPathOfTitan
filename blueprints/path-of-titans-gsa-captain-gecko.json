@@ -120,10 +120,11 @@
                                                                   },
                                                    "database":  {
                                                                     "name":  "Database Mode",
-                                                                    "info":  "Passed to Captain Gecko pot-server as DATABASE. Use Remote for most community servers; Local is only for local database setups.",
+                                                                    "info":  "Passed to Captain Gecko pot-server as DATABASE. Use Remote for most community servers; Local is only for local database setups. This must render as Remote or Local, not a display label.",
                                                                     "section":  "Server Setup",
-                                                                    "type":  "array",
-                                                                    "dropdown":  "{\"Remote\":\"Remote\",\"Local\":\"Local\"}"
+                                                                    "type":  "text",
+                                                                    "dropdown":  "{\"Remote\":\"Remote\",\"Local\":\"Local\"}",
+                                                                    "content":  "Remote"
                                                                 },
                                                    "branch":  {
                                                                   "name":  "Branch",
@@ -1024,10 +1025,11 @@
                                                                         },
                                                    "webhook_format":  {
                                                                           "name":  "Webhook Format",
-                                                                          "info":  "Discord formats messages for direct posting to a Discord channel. General sends structured JSON payloads for your own endpoint.",
+                                                                          "info":  "Discord formats messages for direct posting to a Discord channel. General sends structured JSON payloads for your own endpoint. This must render as Discord or General, not a display label.",
                                                                           "section":  "Chat and Webhooks",
-                                                                          "type":  "array",
-                                                                          "dropdown":  "{\"Discord\":\"Discord\",\"General\":\"General\"}"
+                                                                          "type":  "text",
+                                                                          "dropdown":  "{\"Discord\":\"Discord\",\"General\":\"General\"}",
+                                                                          "content":  "Discord"
                                                                       },
                                                    "player_command_escape_chars":  {
                                                                                        "name":  "Player Command Escape Characters",

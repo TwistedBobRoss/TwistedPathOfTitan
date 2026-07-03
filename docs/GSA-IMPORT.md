@@ -38,7 +38,7 @@ The blueprint exposes granular `Game.ini` controls as GSA config template parame
 
 ## Webhooks
 
-The `Chat and Webhooks` settings section maps to Alderon's documented `[ServerWebhooks]` `Game.ini` keys. To use them, enable `webhooks_enabled`, choose `Discord` or `General` in `webhook_format`, add one or more event URLs, then reapply the config template and restart the server.
+The `Chat and Webhooks` settings section maps to Alderon's documented `[ServerWebhooks]` `Game.ini` keys. To use them, enable `webhooks_enabled`, choose exactly `Discord` or exactly `General` in `webhook_format`, add one or more event URLs, then reapply the config template and restart the server.
 
 Leave unused webhook URL fields blank. Treat Discord webhook URLs as private secrets.
 

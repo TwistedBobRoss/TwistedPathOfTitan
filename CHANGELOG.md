@@ -3,7 +3,7 @@
 ## Unreleased
 
 - Returned the blueprint to the custom game type and restored the visible map config-template parameter for Captain Gecko compatibility.
-- Changed the custom blueprint `map` parameter to a text-backed dropdown so `ServerMap=` receives exact internal map values instead of invalid labels such as `Island / Island`.
+- Changed the custom blueprint `map`, `database`, and `webhook_format` dropdowns to text-backed dropdowns so injected values remain exact literals instead of invalid labels such as `Island / Island`.
 - Added Alderon auth-token documentation links to the blueprint parameter description and setup docs.
 - Moved query/RCON port injection out of Captain Gecko `EXTRA_ARGS` and into the generated `[SourceQuery]` / `[SourceRCON]` `Game.ini` sections to prevent unresolved `{gameserver...}` placeholders in startup logs.
 - Activated the two `ServerAdmins=` template lines so the admin AGID fields actually grant permanent admin status after `Game.ini` is regenerated and the server restarts.

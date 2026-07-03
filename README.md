@@ -192,7 +192,7 @@ Path of Titans webhooks are configured in `Game.ini` under `[ServerWebhooks]`. T
 To enable webhooks:
 
 1. Set `webhooks_enabled` to on.
-2. Set `webhook_format` to `Discord` for direct Discord channel posts or `General` for structured JSON to your own endpoint.
+2. Set `webhook_format` to exactly `Discord` for direct Discord channel posts or exactly `General` for structured JSON to your own endpoint.
 3. Paste a webhook URL into one or more event fields, such as `player_chat_webhook`, `player_login_webhook`, or `server_error_webhook`.
 4. Re-save or reapply the config template and restart the server.
 
