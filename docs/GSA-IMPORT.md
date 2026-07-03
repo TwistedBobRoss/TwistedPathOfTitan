@@ -2,7 +2,7 @@
 
 For normal hosting, download the Twisted Path of Titans blueprint from the GameServerApp Marketplace in GSA. The Marketplace copy is the intended install path for production servers.
 
-This blueprint is marked as `gsa-steam` to expose native GSA game settings such as Map, but it still uses Captain Gecko's Docker image and Docker environment variables for startup. The Steam client/server IDs are numeric `0` placeholders because Path of Titans is installed through Alderon/Captain Gecko, not SteamCMD.
+This blueprint is marked as `gsa-steam` to expose native GSA game settings such as Map, but it still uses Captain Gecko's Docker image and Docker environment variables for startup. The Steam client/server IDs are positive numeric placeholders because Path of Titans is installed through Alderon/Captain Gecko, not SteamCMD.
 
 Use the repository JSON only for review, development, or manual testing:
 
