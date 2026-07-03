@@ -3,7 +3,7 @@
 For normal hosting, download the Twisted Path of Titans blueprint from the GameServerApp Marketplace in GSA. The Marketplace copy is the intended install path for production servers.
 
 The blueprint intentionally uses the `custom` game type for Captain Gecko compatibility. It does not use GSA+Steam validation fields because Path of Titans is installed through Alderon/Captain Gecko rather than SteamCMD.
-`r`n
+
 Use the repository JSON only for review, development, or manual testing:
 
 ```text
@@ -12,13 +12,13 @@ blueprints/path-of-titans-gsa-captain-gecko.json
 
 ## Required Values
 
-Set the server map through the blueprint config-template `map` parameter. Use `Island` for Gondwa, `Panjura`, `Riparia`, or an exact modded map name.
+Set the server map through the blueprint config-template `map` parameter. The dropdown includes the official Path of Titans maps: `Gondwa / Island`, `Panjura`, and `Riparia`. For modded/custom maps, edit `ServerMap=` directly in `Game.ini` unless your GSA version allows custom dropdown values.
 
 | Parameter | Recommended value | Notes |
 | --- | --- | --- |
 | `auth_token` | Your Alderon token | Required by the Captain Gecko image for Path of Titans install/update. Alderon guide: https://hosting.pathoftitans.wiki/setup/auth-token |
 | `database` | `Remote` | Use the value expected by your Path of Titans setup. |
-| `map` | `Island` | `Island` is Gondwa. Other examples: `Panjura`, `Riparia`. |
+| `map` | `Island` | Dropdown label is `Gondwa / Island`; other official choices are `Panjura` and `Riparia`. |
 | `branch` | `production` | Change only when intentionally testing another branch. |
 
 ## Useful Optional Values

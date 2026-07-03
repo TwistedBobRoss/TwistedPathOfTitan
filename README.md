@@ -4,8 +4,8 @@ GameServerApp blueprint files for hosting Path of Titans community servers with 
 
 This project stays based on `captaingecko/pot-server:windows`. It does not build or publish a replacement Docker image. The blueprint focuses on editable Path of Titans config templates, GSA-visible native game logs, and GSA RCON command/control wiring.
 
-This blueprint uses the `custom` game type to avoid GSA+Steam validation fields that do not apply to Path of Titans/Captain Gecko installs. Map selection is exposed through the config-template `map` parameter.
-`r`n
+This blueprint uses the `custom` game type to avoid GSA+Steam validation fields that do not apply to Path of Titans/Captain Gecko installs. Map selection is exposed through the config-template `map` parameter with a dropdown for official maps.
+
 This is a community blueprint and is not an official Alderon Games or Captain Gecko project.
 
 Credit to Captain Gecko for the Windows Path of Titans Docker image this blueprint is built around.
@@ -51,7 +51,7 @@ blueprints/path-of-titans-gsa-captain-gecko.json
 Set the required GSA config values:
 
 - `auth_token`: Alderon/Path of Titans auth token. Alderon guide: https://hosting.pathoftitans.wiki/setup/auth-token
-- `map`: `Island` for Gondwa, `Panjura`, `Riparia`, or an exact modded map name.
+- `map`: choose `Gondwa / Island`, `Panjura`, or `Riparia` from the blueprint dropdown. For modded/custom maps, edit `ServerMap=` directly in `Game.ini` unless your GSA version allows custom dropdown values.
 - `database`: usually `Remote`.
 
 No Docker build or `runbuild` is needed for blueprint-only changes. Import or activate the new blueprint version in GSA, re-save or reapply the config template, then restart the server so GSA regenerates `Game.ini`.
@@ -208,7 +208,7 @@ Common beginner-safe settings:
 | Setting ID | GSA Label | Default | Notes |
 | --- | --- | --- | --- |
 | `auth_token` | `Alderon Auth Token` | blank | Required before first boot. Create or copy one using Alderon's auth-token guide: https://hosting.pathoftitans.wiki/setup/auth-token |
-| `map` | `Map` | `Island` | Use `Island`, `Panjura`, `Riparia`, or a modded map name. |
+| `map` | `Map` | `Island` | Dropdown includes `Gondwa / Island`, `Panjura`, and `Riparia`. For modded/custom maps, edit `ServerMap=` directly in `Game.ini` unless your GSA version allows custom dropdown values. |
 | `server_password` | `Server Password` | blank | Blank means public. |
 | `reserved_slots` | `Reserved/Admin Slots` | `0` | Pair with roles in `Commands.ini` for reserved slots. |
 | `enforce_whitelist` | `Enforce Whitelist` | `0` | Requires entries in `whitelist.txt`. |
