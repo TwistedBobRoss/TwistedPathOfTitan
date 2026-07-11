@@ -7,21 +7,24 @@ Included:
 - Windows Docker setup using `captaingecko/pot-server:windows`
 - Game, raw, query, and RCON port mappings
 - Editable Path of Titans `Game.ini` and `GameUserSettings.ini`
-- MOTD, rules, commands, and whitelist file entries
-- Numbered, category-grouped GSA settings for required setup, identity, access, time, groups, growth, survival, caves/nesting, world systems, RCON, and advanced lists
+- MOTD, rules, and commands file entries
+- Category-grouped GSA settings for required setup, identity, access, time, groups, growth, survival, caves/nesting, world systems, webhooks, and advanced lists
+- Native GSA map injection through `{gameserver.map}`
 - GSA log source for `\serverfiles\PathOfTitans\Saved\Logs`
 - Source Query and Source RCON configuration
-- Source Query based GSA monitoring with recovery enabled
+- RCON based GSA monitoring with recovery enabled
 - GSA command/control using save, broadcast, and graceful stop commands
+- Fixed RCON guardrails to reduce noisy idle logs and avoid fragile host-facing remote-access tuning
 
 Recommended first steps:
 
 1. Enter your Alderon auth token.
-2. Confirm the internal map name, such as `Island` for Gondwa.
-3. Start once and let Source Query monitoring report healthy after the game query service responds.
+2. Choose the map on the GSA server dashboard, using Custom map for modded map names.
+3. Start once and let RCON monitoring report healthy after the server finishes loading.
 4. Check the GSA Logs page for native Path of Titans logs.
 5. Test GSA RCON save, broadcast, and stop.
-6. Use GSA tasks for routine scheduled restarts.
+6. Use GSA/RCON to manage whitelist entries when whitelist enforcement is enabled.
+7. Use GSA tasks for routine scheduled restarts.
 
 This is a community blueprint and is not an official Alderon Games or Captain Gecko project.
 
