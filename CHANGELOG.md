@@ -2,8 +2,12 @@
 
 ## Unreleased
 
-- Returned the blueprint to the custom game type and restored the visible map config-template parameter for Captain Gecko compatibility.
-- Changed the custom blueprint `map`, `database`, and `webhook_format` dropdowns to text-backed dropdowns so injected values remain exact literals instead of invalid labels such as `Island / Island`.
+- Returned the blueprint to the custom game type for Captain Gecko compatibility while using GSA's native server map value through `{gameserver.map}`.
+- Removed the custom `map` config-template parameter so map selection is controlled from the GSA game server dashboard.
+- Changed GSA monitoring from Source Query to RCON with recovery enabled.
+- Removed template-managed `whitelist.txt` so GSA/RCON whitelist changes are not reset on reboot.
+- Fixed RCON guardrails in the blueprint: command logging disabled, failed attempts/timeouts fixed, and `MaxConnectionsPerIP` set to `50`.
+- Removed advanced RCON tuning and allowlist fields from the host-facing config template.
 - Added Alderon auth-token documentation links to the blueprint parameter description and setup docs.
 - Moved query/RCON port injection out of Captain Gecko `EXTRA_ARGS` and into the generated `[SourceQuery]` / `[SourceRCON]` `Game.ini` sections to prevent unresolved `{gameserver...}` placeholders in startup logs.
 - Activated the two `ServerAdmins=` template lines so the admin AGID fields actually grant permanent admin status after `Game.ini` is regenerated and the server restarts.
@@ -11,7 +15,6 @@
 - Fixed the `MaxCompleteQuestsInLocation` config parameter reference after remote edits.
 - Documented Path of Titans MOTD and Rules formatting: no Markdown/HTML, one Alderon tag at a time, close with `</>`.
 - Restored Marketplace-first install guidance in the README and import guide.
-- Corrected the GameServerApp Source Query monitoring enum from `source_query` to `query`.
 - Added GSA config-template sections so Path of Titans settings appear in organized tabs.
 - Expanded the Chat & Webhooks section to include Alderon's documented Path of Titans webhook event keys and setup guidance.
 
