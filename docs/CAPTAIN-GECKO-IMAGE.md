@@ -28,16 +28,16 @@ The blueprint passes:
 
 | Container env | GSA source |
 | --- | --- |
-| `GUID` | `{config_parameter id="server_guid"}` |
+| `GUID` | `{helper.uuid}` |
 | `DATABASE` | `{config_parameter id="database"}` |
 | `GAME_PORT` | `{gameserver.game_port}` |
 | `BRANCH` | `{config_parameter id="branch"}` |
 | `SERVER_NAME` | `{gameserver.list_name}` |
 | `MAX_PLAYERS` | `{gameserver.slot_limit}` |
 | `AG_AUTH_TOKEN` | `{config_parameter id="auth_token"}` |
-| `EXTRA_ARGS` | `{config_parameter id="launch_params"}` |
+| `EXTRA_ARGS` | `-log {config_parameter id="additional_launch_params"}` |
 
-Query and RCON port/IP overrides are passed through `EXTRA_ARGS` so GSA owns the assigned query/RCON ports. The RCON password is written to `Game.ini` under `[SourceRCON]`.
+Query and RCON settings are written into `Game.ini` under `[SourceQuery]` and `[SourceRCON]`. They are not passed through `EXTRA_ARGS`, because saved literal startup placeholders can survive config edits and break boot on existing servers.
 
 ## If Native Log Files Do Not Appear
 
