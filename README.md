@@ -4,7 +4,7 @@ GameServerApp blueprint files for hosting Path of Titans community servers with 
 
 This project stays based on `captaingecko/pot-server:windows`. It does not build or publish a replacement Docker image. The blueprint focuses on editable Path of Titans config templates, GSA-visible native game logs, and GSA RCON command/control wiring.
 
-This blueprint uses the `custom` game type to avoid GSA+Steam validation fields that do not apply to Path of Titans/Captain Gecko installs. Map selection is exposed through the config-template `map` parameter with dropdown options while injecting the exact internal map name into `Game.ini`.
+This blueprint uses the `custom` game type to avoid GSA+Steam validation fields that do not apply to Path of Titans/Captain Gecko installs. Map selection is handled by GameServerApp's native server map setting and injected into `Game.ini` with `{gameserver.map}`.
 
 This is a community blueprint and is not an official Alderon Games or Captain Gecko project.
 
@@ -15,10 +15,10 @@ Credit to Captain Gecko for the Windows Path of Titans Docker image this bluepri
 - GameServerApp custom Docker blueprint for Path of Titans.
 - Uses Captain Gecko's Docker image: `captaingecko/pot-server:windows`.
 - Persistent server data mounted under `\serverfiles`.
-- Editable `Game.ini`, `GameUserSettings.ini`, MOTD, rules, commands, and whitelist files in GSA.
+- Editable `Game.ini`, `GameUserSettings.ini`, MOTD, rules, and commands in GSA.
 - Registers `\serverfiles\PathOfTitans\Saved\Logs` as a GSA `logs` directory so native Path of Titans logs can appear separately from the container log.
 - Source Query and Source RCON wired to GSA-assigned ports.
-- GSA monitoring configured to use Source Query with recovery enabled.
+- GSA monitoring configured to use RCON with recovery enabled.
 - GSA command/control configured through `rcon_1`.
 - GSA tasks can handle routine restarts while Path of Titans internal restarts stay disabled by default.
 
@@ -51,8 +51,9 @@ blueprints/path-of-titans-gsa-captain-gecko.json
 Set the required GSA config values:
 
 - `auth_token`: Alderon/Path of Titans auth token. Alderon guide: https://hosting.pathoftitans.wiki/setup/auth-token
-- `map`: choose or enter `Island` for Gondwa, `Panjura`, `Riparia`, or an exact modded map name. The generated `ServerMap=` value must not include labels such as `Island / Island`. For a custom map, edit `Game.ini` directly and replace `ServerMap={config_parameter id="map"}` with the exact custom `ServerMap` value.
 - `database`: usually `Remote`.
+
+Set the map on the GSA game server dashboard. Use a preset map or choose `Custom map` and enter the exact Path of Titans internal map name for modded maps.
 
 No Docker build or `runbuild` is needed for blueprint-only changes. Import or activate the new blueprint version in GSA, re-save or reapply the config template, then restart the server so GSA regenerates `Game.ini`.
 
@@ -112,7 +113,17 @@ Do not copy query/RCON placeholders into the editable `additional_launch_params`
 
 The generated `Game.ini` includes `[SourceQuery]` and `[SourceRCON]` sections using GSA variables, including the query port, RCON port, and RCON password. This avoids Captain Gecko's startup command echoing unresolved `{gameserver...}` placeholders while still following Alderon's documented Source Query and Source RCON settings.
 
-GSA monitoring uses Source Query so the dashboard checks the game query port, not only whether the Docker container is running.
+GSA monitoring uses RCON so the dashboard checks the server command connection instead of relying only on the query port or container state.
+
+Advanced RCON guardrails are fixed by the blueprint to reduce noisy idle logs and avoid fragile host-facing tuning:
+
+```ini
+bLogging=false
+MaxFailedAttempts=5
+Timeout=60
+PageTimeout=5
+MaxConnectionsPerIP=50
+```
 
 GSA command/control uses:
 
@@ -205,14 +216,14 @@ GameServerApp's public blueprint docs expose config template parameters as ID, n
 | Section | Typical Settings |
 | --- | --- |
 | Server Setup | Alderon auth token, database, branch, launch args |
-| Game | map, Discord invite, world clock, weather, auto-restart toggle |
+| Game | GSA dashboard map setting, Discord invite, world clock, weather, auto-restart toggle |
 | Access | password, reserved slots, admin AGIDs, whitelist, chat, name tags, map/minimap/markers |
 | General Gameplay | group size, grouping restrictions, combat timer, group quests |
 | Growth and Death | passive growth, quest multipliers, death penalties, fall/permadeath |
 | World and Survival | fish, water, bodies, respawn, AFK, ping, logout, characters, speedhack checks |
 | Caves and Nesting | home caves, hatchling caves, cave hunger, nest toggles and core nest tuning |
 | World Systems | critters, burrows, waystones, trophy cooldowns, POI/explore quests |
-| Remote Access | RCON command logging, failed attempts, timeouts, max connections, IP allowlist |
+| Remote Access | Fixed RCON connection settings and GSA command/control |
 | Chat and Webhooks | webhook toggle, format, chat, command, report, login, logout, death, admin, error, and security endpoints |
 | Advanced | allowed/disallowed characters and critters, creator mode save |
 
@@ -221,10 +232,9 @@ Common beginner-safe settings:
 | Setting ID | GSA Label | Default | Notes |
 | --- | --- | --- | --- |
 | `auth_token` | `Alderon Auth Token` | blank | Required before first boot. Create or copy one using Alderon's auth-token guide: https://hosting.pathoftitans.wiki/setup/auth-token |
-| `map` | `Map` | `Island` | Dropdown/value field. Use `Island` for Gondwa, `Panjura`, `Riparia`, or an exact modded map name. The generated `ServerMap=` value must not include labels such as `Island / Island`. For a custom map, edit `Game.ini` directly and replace `ServerMap={config_parameter id="map"}` with the exact custom `ServerMap` value. |
 | `server_password` | `Server Password` | blank | Blank means public. |
 | `reserved_slots` | `Reserved/Admin Slots` | `0` | Pair with roles in `Commands.ini` for reserved slots. |
-| `enforce_whitelist` | `Enforce Whitelist` | `0` | Requires entries in `whitelist.txt`. |
+| `enforce_whitelist` | `Enforce Whitelist` | `0` | Manage whitelist entries through GSA/RCON so they are not reset by a config-template file. |
 | `allow_chat` | `Allow Chat` | `1` | Master chat toggle. |
 | `allow_global_chat` | `Global Chat` | `1` | Disable for local/proximity-style communities. |
 | `server_day_length` | `Day Length Minutes` | `60` | Longer values slow the day cycle. |
@@ -240,8 +250,6 @@ Common beginner-safe settings:
 | `server_nesting` | `Nesting` | `1` | Core nesting toggle. |
 | `enable_critters` | `Critters` | `1` | Disable for troubleshooting world performance. |
 | `enable_waystones` | `Waystones` | `1` | Core travel system toggle. |
-| `rcon_log_commands` | `Log RCON Commands` | `1` | Helpful for auditing admin actions. |
-| `rcon_ip_allowlist_a` | `RCON IP Allowlist A` | blank | Leave blank unless restricting RCON access to trusted IPs. |
 
 ## Documentation
 
