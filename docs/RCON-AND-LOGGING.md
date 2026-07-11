@@ -50,30 +50,32 @@ IP="0.0.0.0"
 
 [SourceRCON]
 bEnabled=true
-bLogging={config_parameter id="rcon_log_commands"}
+bLogging=false
 Password="{gameserver.rcon_password}"
 Port={gameserver.rcon_port}
 IP="0.0.0.0"
-MaxFailedAttempts={config_parameter id="rcon_max_failed_attempts"}
-Timeout={config_parameter id="rcon_timeout"}
-PageTimeout={config_parameter id="rcon_page_timeout"}
-MaxConnectionsPerIP={config_parameter id="rcon_max_connections_per_ip"}
+MaxFailedAttempts=5
+Timeout=60
+PageTimeout=5
+MaxConnectionsPerIP=50
 ```
+
+RCON command logging and advanced RCON connection limits are fixed by the blueprint so normal hosts do not have to tune fragile remote-access settings. `MaxConnectionsPerIP` is set to `50` for GSA compatibility.
 
 The RCON password used by GSA must be at least 8 characters long. Alderon recommends 16 or more characters and notes that `"`, `'`, `` ` ``, `=`, and `|` are not allowed in the password.
 
 ## GSA Monitoring
 
-The blueprint uses Source Query monitoring:
+The blueprint uses RCON monitoring:
 
 ```json
 "monitoring": {
-  "type": "query",
+  "type": "rcon",
   "recovery_mode": true
 }
 ```
 
-GameServerApp's blueprint docs describe Source Query monitoring as checking whether the query port responds. Alderon's Source Query docs require `[SourceQuery]` in `Game.ini`, which is how this blueprint lines up GSA's assigned query port with the game server.
+GameServerApp's blueprint docs describe RCON monitoring as checking whether the command connection is working. This is preferred for Path of Titans because the query port can still respond while the server itself is hung.
 
 ## GSA Commands
 
@@ -95,9 +97,14 @@ Suggested acceptance tests:
 - Send a GSA broadcast and confirm it appears in-game.
 - Run save from GSA and check the command succeeds.
 - Stop from GSA and confirm the container exits cleanly.
-- Check whether RCON commands appear in native Path of Titans logs.
+- Confirm RCON monitoring reports healthy after the server finishes loading.
+
+## Whitelist Management
+
+The blueprint does not manage `whitelist.txt` as a config-template file. GSA can add and remove whitelist entries through RCON, and keeping `whitelist.txt` in the template can reset those entries on reboot.
+
+Keep `bEnforceWhitelist` enabled only when you want the server to enforce the whitelist, then manage members through GSA/RCON.
 
 ## Known Limit
 
-This blueprint does not create a separate process-capture log because it does not replace Captain Gecko's image. If Captain Gecko's image only exposes stdout and does not leave native log files in `Saved\Logs`, the next step is to test Captain Gecko image-supported launch args while keeping this blueprint Captain-Gecko-based.
-
+This blueprint does not create a separate process-capture log because it does not replace Captain Gecko's image. If Captain Gecko's image only exposes stdout and does not leave native log files in `Saved\Logs`, the next step is to test Captain Gecko image-supported startup arguments while keeping this blueprint Captain-Gecko-based.
