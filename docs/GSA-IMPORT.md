@@ -12,13 +12,12 @@ blueprints/path-of-titans-gsa-captain-gecko.json
 
 ## Required Values
 
-Set the server map through the blueprint config-template `map` parameter. Use the exact internal value: `Island` for Gondwa, `Panjura`, `Riparia`, or an exact modded map name. The generated `ServerMap=` value must not include display labels such as `Island / Island`. For a custom map, edit `Game.ini` directly and replace `ServerMap={config_parameter id="map"}` with the exact custom `ServerMap` value.
+Set the server map through the GSA game server dashboard. Use a preset map, or choose `Custom map` and enter the exact Path of Titans internal map name for modded maps. The blueprint injects that value into `Game.ini` with `{gameserver.map}`.
 
 | Parameter | Recommended value | Notes |
 | --- | --- | --- |
 | `auth_token` | Your Alderon token | Required by the Captain Gecko image for Path of Titans install/update. Alderon guide: https://hosting.pathoftitans.wiki/setup/auth-token |
 | `database` | `Remote` | Use the value expected by your Path of Titans setup. |
-| `map` | `Island` | `Island` is Gondwa. Other official choices are `Panjura` and `Riparia`. |
 | `branch` | `production` | Change only when intentionally testing another branch. |
 
 ## Useful Optional Values
@@ -28,7 +27,7 @@ Set the server map through the blueprint config-template `map` parameter. Use th
 | `server_password` | Leave blank for a public server. |
 | `reserved_slots` | Number of reserved slots for admins or roles. |
 | `server_discord_invite_code` | Invite code only, not the full Discord URL. |
-| `enforce_whitelist` | Requires `whitelist.txt` entries. |
+| `enforce_whitelist` | Enables whitelist enforcement. Manage whitelist entries through GSA/RCON so they are not reset by a config-template file. |
 | `additional_launch_params` | Optional literal extra startup flags. Do not add `QueryPort`, `QueryIP`, `RconPort`, `RconIP`, or `-log`; the blueprint writes query and RCON settings into `Game.ini`. |
 | `server_admin_agid_a` / `server_admin_agid_b` | Optional permanent admin Alderon Games IDs. The blueprint writes active `ServerAdmins=` lines into `Game.ini`. |
 
@@ -74,7 +73,7 @@ The `logs` type is important. It lets GameServerApp list native Path of Titans l
 
 ## First Boot
 
-The blueprint uses Source Query monitoring. The first start can take several minutes if the image downloads or updates server files, and monitoring will not show healthy until the game query service responds.
+The blueprint uses RCON monitoring. The first start can take several minutes if the image downloads or updates server files, and monitoring will not show healthy until RCON is reachable.
 
 Recommended first checks:
 
