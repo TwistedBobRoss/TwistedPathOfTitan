@@ -16,15 +16,20 @@ permissions:
 
 jobs:
   smoke-build:
-    name: Server ${{ matrix.version }} (no game credentials)
+    name: Server ${{ matrix.version }} (${{ matrix.isolation }} isolation)
     strategy:
       fail-fast: false
       matrix:
         include:
           - runner: windows-2022
+            version: '2019'
+            isolation: hyperv
+          - runner: windows-2022
             version: '2022'
+            isolation: process
           - runner: windows-2025
             version: '2025'
+            isolation: process
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 35
     steps:
@@ -48,4 +53,4 @@ jobs:
         shell: powershell
         env:
           DOCKER_BUILDKIT: '0'
-        run: .\PoT-2019\Build-PoTImage.ps1 -Version '${{ matrix.version }}'
+        run: .\PoT-2019\Build-PoTImage.ps1 -Version '${{ matrix.version }}' -Isolation '${{ matrix.isolation }}'
