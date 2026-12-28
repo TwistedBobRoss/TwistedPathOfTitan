@@ -1,4 +1,4 @@
-name: PoT 2019 - Windows container smoke builds
+name: PoT 2019 - Windows container smoke builds and publish
 on:
   push:
     branches: [development/windows-ltsc-compatibility]
@@ -56,12 +56,11 @@ jobs:
           DOCKER_BUILDKIT: '0'
         run: .\PoT-2019\Build-PoTImage.ps1 -Version '${{ matrix.version }}' -Isolation '${{ matrix.isolation }}'
       - name: Log in to GitHub Container Registry
-        shell: powershell
-        env:
-          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          $env:GHCR_TOKEN | docker login ghcr.io --username $env:GITHUB_ACTOR --password-stdin
-          if ($LASTEXITCODE -ne 0) { throw 'GHCR login failed.' }
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
       - name: Publish smoke-tested image
         shell: powershell
         run: |
