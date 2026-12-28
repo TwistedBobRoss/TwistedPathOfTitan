@@ -4,7 +4,7 @@
 [CmdletBinding()]
 param(
     [string]$Image = 'captaingecko/pot-server@sha256:81caab743c73b3fa0af62aad20832ecef3741971ae24bb0e1b89a50002cfa76e',
-    [string]$Destination = $PSScriptRoot
+    [string]$Destination = (Join-Path $PSScriptRoot 'upstream-reference')
 )
 
 $ErrorActionPreference = 'Stop'

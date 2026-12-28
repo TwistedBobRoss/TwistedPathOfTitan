@@ -1,0 +1,41 @@
+# Run on the matching Windows Server LTSC container host with Docker installed.
+[CmdletBinding()]
+param(
+    [ValidateSet('2019','2022','2025')][string]$Version = '2019',
+    [string]$ImageRepository = 'ghcr.io/twistedbobross/pot-2019',
+    [switch]$SkipSmokeTest
+)
+$ErrorActionPreference = 'Stop'
+Get-Command docker -ErrorAction Stop | Out-Null
+$builds = @{ '2019' = 17763; '2022' = 20348; '2025' = 26100 }
+$expected = $builds[$Version]
+$hostBuild = [int](Get-CimInstance Win32_OperatingSystem).BuildNumber
+if ($hostBuild -ne $expected) {
+    throw "Server $Version requires OS build $expected for this process-isolated build; current host is $hostBuild."
+}
+$dockerOS = & docker info --format '{{.OSType}}'
+if ($LASTEXITCODE -ne 0 -or $dockerOS -ne 'windows') { throw 'A running Windows Docker engine is required.' }
+$image = "$($ImageRepository):server-$Version"
+$base = "mcr.microsoft.com/windows/servercore:ltsc$Version"
+
+& docker build --pull --isolation=process --build-arg "WINDOWS_BASE=$base" --tag $image $PSScriptRoot
+if ($LASTEXITCODE -ne 0) { throw "Docker build failed: $LASTEXITCODE" }
+$actualVersion = & docker image inspect --format '{{.OsVersion}}' $image
+if ($LASTEXITCODE -ne 0 -or ([version]$actualVersion).Build -ne $expected) { throw "Unexpected image OS version: $actualVersion" }
+
+if (-not $SkipSmokeTest) {
+    # Verify that the image starts and contains its runtime entrypoint and updater.
+    & docker run --rm --isolation=process --entrypoint powershell $image -NoProfile -NonInteractive -Command "if (-not (Test-Path C:/AlderonGamesCmd-Win64.exe) -or -not (Test-Path C:/Start.ps1) -or -not (Test-Path C:/Start.bat)) { exit 1 }; exit 0"
+    if ($LASTEXITCODE -ne 0) { throw 'Container dependency smoke test failed.' }
+    # A missing token must fail before downloads or game launch.
+    $oldPreference = $ErrorActionPreference
+    try {
+        $ErrorActionPreference = 'Continue'
+        $output = & docker run --rm --isolation=process $image 2>&1
+        $status = $LASTEXITCODE
+    } finally { $ErrorActionPreference = $oldPreference }
+    if ($status -ne 1 -or (($output | Out-String) -notmatch 'Required GSA environment variable AG_AUTH_TOKEN is empty')) {
+        throw "Missing-token startup check failed (exit $status)."
+    }
+}
+Write-Host "Local candidate image: $image ($actualVersion). Full GameServerApp/game testing still required."

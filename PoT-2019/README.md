@@ -1,45 +1,52 @@
 # PoT 2019
 
-**Development candidate — not yet a published or tested container.** This separate project under TwistedPathOfTitan adapts Captain Gecko's Windows Path of Titans image for Windows Server 2019 and potentially newer LTSC hosts. The existing Marketplace blueprint and its image reference are unchanged.
+**Development candidate — source and blueprint ready; Windows container build and game integration not yet validated.** This separate project adapts Captain Gecko's Windows Path of Titans image for Windows Server 2019, 2022 and 2025. The existing Marketplace blueprint remains unchanged.
 
-## Why a rebuild is required
+## Source provenance
 
-The original `captaingecko/pot-server:windows` image uses the Windows Server 2022 kernel family (20348), while Windows Server 2019 uses 17763. Windows containers need the correct OS base for process isolation. Rebuilding against the corresponding Windows base is necessary; changing the tag on the original image is not sufficient.
+Captain Gecko's published image uses Windows Server 2022 (build 20348); Windows Server 2019 requires a compatible base (17763). The original image was inspected directly and the two startup scripts were recovered from its pinned Docker registry layers without running the image. They have been adapted with the author's permission.
 
-The original image's public layer history shows it installs the x64 Visual C++ redistributable, downloads AlderonGamesCmd, copies two startup scripts into C:, sets the working directory to C:\Server, and launches C:\Start.ps1. The Dockerfile here is an initial reconstruction of that build layout, using Server Core LTSC 2019 as the candidate base. The original base image family was not confirmed; actual game runtime dependencies must be checked.
+- Original image: `captaingecko/pot-server@sha256:81caab743c73b3fa0af62aad20832ecef3741971ae24bb0e1b89a50002cfa76e`
+- Original Start.ps1 SHA-256: `e0155416f92cc7f8e1b61b60c5c76ac0d4a2cf75834d21abb711a0b632967ec9`
+- Original Start.bat SHA-256: `8179725aa48a3677438fe62c17c584a05b90d192a27c327e71c18066e23b0d3f`
 
-## Obtain the original startup scripts
+The upstream extraction helper is retained for comparison. It stores reference copies in an ignored upstream-reference directory. The adapted startup files validate required variables, fail on update errors, propagate the game's exit code, and inherit the Alderon token for game launch without passing it on the game command line. They preserve the serverfiles mount, RCON/query configuration and GSA user settings. No game files or server credentials are included.
 
-With authorization from Captain Gecko, use his original Dockerfile and scripts if available. Alternatively, on a compatible Windows Docker host (preferably Server 2022) run:
+## Build a local image
 
-```powershell
-.\Get-CaptainGeckoScripts.ps1
-```
-
-The script pulls the specific image inspected on Docker Hub, creates a new stopped container, extracts only the two startup scripts and removes that temporary container. It does not start the game or touch live GSA data. If the script fails after copying one file, inspect the partial output before retrying. Review both files before building; they are deliberately ignored in Git pending review. No Alderon authentication token is needed to extract them.
-
-## Build the candidate
-
-From this directory on Windows Server 2019 with a compatible Windows container engine:
+Run from this directory on a Windows Server host that matches the intended container OS and has a functioning Windows Docker engine:
 
 ```powershell
-docker build --isolation=process --tag pot-2019:server-2019 .
+.\Build-PoTImage.ps1 -Version 2019
 ```
 
-The image contains the official Alderon downloader, not the game server files. Do not embed credentials in the Dockerfile or image. Build using a clean test host. A Windows Server 2022 or 2025 build can subsequently use the corresponding Microsoft base with the WINDOWS_BASE build argument on a compatible host. The default Server Core base and runtime are candidate dependencies only.
+Use `-Version 2022` or `-Version 2025` on the corresponding Windows Server host. The script selects the matching Server Core LTSC base, checks the OS build, builds with process isolation and runs credential-free smoke checks. It does not launch the actual game or publish the image. Server Core is the initial candidate base; additional runtime dependencies may be required by the game.
 
-## GSA integration plan
+| Target | Local candidate tag | Expected OS build |
+| --- | --- | --- |
+| 2019 | ghcr.io/twistedbobross/pot-2019:server-2019 | 17763 |
+| 2022 | ghcr.io/twistedbobross/pot-2019:server-2022 | 20348 |
+| 2025 | ghcr.io/twistedbobross/pot-2019:server-2025 | 26100 |
 
-- Review the extracted startup scripts against the current blueprint environment variable contract (GUID, DATABASE, GAME_PORT, BRANCH, SERVER_NAME, MAX_PLAYERS, AG_AUTH_TOKEN, EXTRA_ARGS).
-- Preserve the existing C:/serverfiles mount, WindowsServer config locations, query/RCON settings, log paths and backup folders.
-- Test fresh install and update, restart and persistent data, game connections, Source Query, RCON save/broadcast/stop, log visibility, and clean shutdown on a non-production Server 2019 host.
-- Publish a validated public image and a separate PoT 2019 blueprint only after verification. Assess GSA's documented dynamic OS tags on the actual target host before offering a combined blueprint for newer versions.
+## Import in GameServerApp
 
-## References
+`path-of-titans-gsa-2019.json` is a separate candidate derived from the existing repo blueprint. Only the Docker image name and tag differ, preserving the configuration contract, ports, mount points, settings and commands. It references the proposed GHCR image; that package is **not published** yet. A local image may be suitable for development depending on GSA behavior; production imports require a published and accessible registry image.
 
-- [Captain Gecko image layer history](https://hub.docker.com/layers/captaingecko/pot-server/windows/images/sha256-81caab743c73b3fa0af62aad20832ecef3741971ae24bb0e1b89a50002cfa76e)
-- [Microsoft container compatibility](https://learn.microsoft.com/en-us/virtualization/windowscontainers/deploy-containers/version-compatibility)
-- [Alderon official server setup](https://hosting.pathoftitans.wiki/setup/server-setup)
-- [GameServerApp blueprint documentation](https://docs.gameserverapp.com/dashboard/blueprints/create_and_manage_blueprints/)
+For 2022 or 2025 use the corresponding explicit tag after the image is built and validated. A dynamic OS tag may be possible, but needs to be verified with actual GSA DediConnect behavior before relying on it.
 
-Credit to Captain Gecko for the original image and startup scripts. This development project is not an official Alderon Games release.
+## Required validation before release
+
+1. Build on a matching Windows Server 2019 host and confirm the image OS and credential-free smoke checks.
+2. Run a fresh GSA test server using an Alderon hosting token in the configuration template (never in the image or Git). Verify that the server downloads and updates, starts on the assigned port, is visible to players and responds to queries.
+3. Test RCON save, broadcast and stop, native log visibility, restart, and persistence of server/config data under the existing mount.
+4. Repeat on Windows Server 2022 and 2025.
+5. Publish only verified images and confirm registry package visibility and that GSA can pull them. Update the Marketplace separately after validation.
+
+Microsoft and Alderon references:
+
+- [Container OS version compatibility](https://learn.microsoft.com/en-us/virtualization/windowscontainers/deploy-containers/version-compatibility)
+- [Alderon server setup](https://hosting.pathoftitans.wiki/setup/server-setup)
+- [Alderon authentication token](https://hosting.pathoftitans.wiki/setup/auth-token)
+- [GSA blueprint documentation](https://docs.gameserverapp.com/dashboard/blueprints/create_and_manage_blueprints/)
+
+Credit to Captain Gecko for the original image and startup scripts. This community project is not an official Alderon Games release.

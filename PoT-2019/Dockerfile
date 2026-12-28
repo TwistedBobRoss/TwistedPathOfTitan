@@ -1,4 +1,4 @@
-# PoT 2019 -- candidate build; requires the original Start.ps1 and Start.bat.
+# PoT 2019 -- Windows LTSC container; startup scripts adapted from Captain Gecko.
 # The original Captain Gecko image uses Windows Server 2022.
 # Supply an OS-matched Windows Server Core base for other LTSC builds.
 ARG WINDOWS_BASE=mcr.microsoft.com/windows/servercore:ltsc2019
