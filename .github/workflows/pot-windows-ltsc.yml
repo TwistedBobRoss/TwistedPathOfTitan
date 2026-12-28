@@ -1,0 +1,32 @@
+name: PoT 2019 - Windows container smoke builds
+on:
+  push:
+    branches: [development/windows-ltsc-compatibility]
+    paths:
+      - 'PoT-2019/**'
+      - '.github/workflows/pot-windows-ltsc.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke-build:
+    name: Server ${{ matrix.version }} (no game credentials)
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: windows-2022
+            version: '2022'
+          - runner: windows-2025
+            version: '2025'
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and run credential-free smoke checks
+        shell: powershell
+        env:
+          DOCKER_BUILDKIT: '0'
+        run: .\PoT-2019\Build-PoTImage.ps1 -Version '${{ matrix.version }}'
