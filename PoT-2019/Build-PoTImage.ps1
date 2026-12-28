@@ -37,11 +37,16 @@ if (-not $SkipSmokeTest) {
     $status = $null
     $runOutput = @()
     $containerLogs = @()
+    $oldPreference = $ErrorActionPreference
     try {
+        # Docker writes the expected nonzero container exit to stderr; keep that
+        # native-command diagnostic capturable instead of terminating this script.
+        $ErrorActionPreference = 'Continue'
         $runOutput = & docker run --name $probeName --isolation=$Isolation $image 2>&1
         $status = $LASTEXITCODE
         $containerLogs = & docker logs $probeName 2>&1
     } finally {
+        $ErrorActionPreference = $oldPreference
         & docker rm -f $probeName 2>$null | Out-Null
         $global:LASTEXITCODE = 0
     }
