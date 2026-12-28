@@ -13,6 +13,7 @@ concurrency:
 
 permissions:
   contents: read
+  packages: write
 
 jobs:
   smoke-build:
@@ -54,3 +55,16 @@ jobs:
         env:
           DOCKER_BUILDKIT: '0'
         run: .\PoT-2019\Build-PoTImage.ps1 -Version '${{ matrix.version }}' -Isolation '${{ matrix.isolation }}'
+      - name: Log in to GitHub Container Registry
+        shell: powershell
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $env:GHCR_TOKEN | docker login ghcr.io --username $env:GITHUB_ACTOR --password-stdin
+          if ($LASTEXITCODE -ne 0) { throw 'GHCR login failed.' }
+      - name: Publish smoke-tested image
+        shell: powershell
+        run: |
+          $image = "ghcr.io/twistedbobross/pot-2019:server-${{ matrix.version }}"
+          docker push $image
+          if ($LASTEXITCODE -ne 0) { throw "GHCR push failed for $image." }
