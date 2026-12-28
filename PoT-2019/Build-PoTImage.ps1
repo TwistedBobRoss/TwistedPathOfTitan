@@ -42,3 +42,6 @@ if (-not $SkipSmokeTest) {
     }
 }
 Write-Host "Local candidate image: $image ($actualVersion). Full GameServerApp/game testing still required."
+
+# The expected missing-token run exits 1; reset the native status after successful smoke checks.
+$global:LASTEXITCODE = 0
