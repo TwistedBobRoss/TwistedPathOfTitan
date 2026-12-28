@@ -14,4 +14,4 @@ COPY Start.ps1 C:/Start.ps1
 COPY Start.bat C:/Start.bat
 
 WORKDIR C:/Server
-ENTRYPOINT ["powershell", "-NoProfile", "-File", "C:/Start.ps1"]
+ENTRYPOINT ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "C:/Start.ps1"]
