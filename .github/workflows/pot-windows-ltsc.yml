@@ -25,6 +25,21 @@ jobs:
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
+      - name: Ensure the Windows Docker daemon is available
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Continue'
+          docker info --format '{{.OSType}}' 2>$null
+          if ($LASTEXITCODE -eq 0) { exit 0 }
+          $service = Get-Service -Name docker -ErrorAction Stop
+          if ($service.Status -eq 'Running') { Restart-Service -Name docker -Force -ErrorAction Stop }
+          else { Start-Service -Name docker -ErrorAction Stop }
+          for ($i = 0; $i -lt 12; $i++) {
+            docker info --format '{{.OSType}}' 2>$null
+            if ($LASTEXITCODE -eq 0) { exit 0 }
+            Start-Sleep -Seconds 5
+          }
+          throw 'Windows Docker daemon did not become reachable on the hosted runner.'
       - name: Build and run credential-free smoke checks
         shell: powershell
         env:
